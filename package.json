@@ -1,0 +1,15 @@
+{
+  "name": "testloft",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --names shared,backend,frontend \"yarn workspace @testloft/shared dev\" \"yarn workspace @testloft/backend dev\" \"yarn workspace @testloft/frontend dev\"",
+    "build": "yarn workspace @testloft/shared build && yarn workspace @testloft/backend build && yarn workspace @testloft/frontend build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

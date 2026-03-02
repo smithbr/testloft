@@ -1,0 +1,18 @@
+{
+  "name": "@testloft/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "nanoid": "^3.3.7",
+    "slugify": "^1.6.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
