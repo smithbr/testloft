@@ -7,9 +7,12 @@
   ],
   "scripts": {
     "dev": "concurrently --names shared,backend,frontend \"yarn workspace @testloft/shared dev\" \"yarn workspace @testloft/backend dev\" \"yarn workspace @testloft/frontend dev\"",
-    "build": "yarn workspace @testloft/shared build && yarn workspace @testloft/backend build && yarn workspace @testloft/frontend build"
+    "build": "yarn workspace @testloft/shared build && yarn workspace @testloft/backend build && yarn workspace @testloft/frontend build",
+    "test": "yarn workspace @testloft/shared test && yarn workspace @testloft/backend test && yarn workspace @testloft/frontend test",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.41.2",
     "concurrently": "^8.2.2"
   }
 }
