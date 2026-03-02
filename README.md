@@ -9,7 +9,6 @@ Open-source test case management with Git-based storage. A self-hosted alternati
 - **Full CRUD** — create, read, update, and delete test suites and test cases
 - **Rich metadata** — status, priority, type, automation status, tags, preconditions, expected results
 - **Markdown body** — write test steps in freeform Markdown
-- **Light theme UI** — clean, minimal design
 - **Zero database** — stateless JWT sessions, no PostgreSQL or Redis required
 
 ## Tech Stack
