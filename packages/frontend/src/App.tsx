@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ThemeProvider } from 'styled-components'
 import { useDispatch, useSelector } from 'react-redux'
 import { Toaster } from 'react-hot-toast'
-import { darkTheme, lightTheme } from './theme/theme'
+import { appTheme } from './theme/theme'
 import { GlobalStyles } from './theme/GlobalStyles'
 import { RootState } from './store'
 import { setUser, clearUser } from './store/authSlice'
@@ -52,27 +52,16 @@ function RepoGuard({ children }: { children: React.ReactNode }) {
 }
 
 export function App() {
-  const [isDark, setIsDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const handler = (e: MediaQueryListEvent) => setIsDark(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
-
-  const activeTheme = isDark ? darkTheme : lightTheme
-
   return (
-    <ThemeProvider theme={activeTheme}>
+    <ThemeProvider theme={appTheme}>
       <GlobalStyles />
       <Toaster
         position="bottom-right"
         toastOptions={{
           style: {
-            background: activeTheme.colors.bg.elevated,
-            color: activeTheme.colors.text.primary,
-            border: `1px solid ${activeTheme.colors.border.default}`,
+            background: appTheme.colors.bg.elevated,
+            color: appTheme.colors.text.primary,
+            border: `1px solid ${appTheme.colors.border.default}`,
           },
         }}
       />

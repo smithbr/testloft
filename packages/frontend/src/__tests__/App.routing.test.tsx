@@ -140,7 +140,7 @@ describe('App routing', () => {
     })
   })
 
-  it('prefers-color-scheme: light → lightTheme applied (no crash)', async () => {
+  it('prefers-color-scheme: light → appTheme applied (no crash)', async () => {
     window.matchMedia = makeMatchMedia(false)
     await renderApp('/login')
     await waitFor(() => {

@@ -38,52 +38,7 @@ const shared = {
   },
 }
 
-export const darkTheme = {
-  ...shared,
-  colors: {
-    bg: {
-      base: '#080808',
-      surface: '#111111',
-      elevated: '#1a1a1a',
-      hover: '#222222',
-      active: '#2a2a2a',
-    },
-    border: {
-      subtle: '#1f1f1f',
-      default: '#2a2a2a',
-      strong: '#383838',
-    },
-    text: {
-      primary: '#ffffff',
-      secondary: '#999999',
-      muted: '#555555',
-    },
-    accent: {
-      base: '#4da6ff',
-      hover: '#6bb8ff',
-      muted: '#4da6ff1a',
-    },
-    status: {
-      active: '#22c55e',
-      draft: '#f59e0b',
-      deprecated: '#6b7280',
-    },
-    priority: {
-      critical: '#ef4444',
-      high: '#f97316',
-      medium: '#4da6ff',
-      low: '#6b7280',
-    },
-  },
-  shadows: {
-    sm: '0 1px 3px rgba(0,0,0,0.4)',
-    md: '0 4px 12px rgba(0,0,0,0.5)',
-    lg: '0 8px 24px rgba(0,0,0,0.6)',
-    glow: '0 0 20px rgba(77,166,255,0.25)',
-  },
-}
-
-export const lightTheme = {
+export const appTheme = {
   ...shared,
   colors: {
     bg: {
@@ -128,4 +83,4 @@ export const lightTheme = {
   },
 }
 
-export type Theme = typeof darkTheme
+export type Theme = typeof appTheme

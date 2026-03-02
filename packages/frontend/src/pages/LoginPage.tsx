@@ -62,9 +62,10 @@ const CardTitle = styled.h2`
 `
 
 const OAuthButton = styled.a`
+  position: relative;
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.spacing[3]};
+  justify-content: center;
   width: 100%;
   padding: ${({ theme }) => theme.spacing[3]} ${({ theme }) => theme.spacing[4]};
   background: ${({ theme }) => theme.colors.bg.elevated};
@@ -89,6 +90,10 @@ const OAuthButton = styled.a`
 `
 
 const OAuthIcon = styled.span`
+  position: absolute;
+  left: ${({ theme }) => theme.spacing[4]};
+  display: flex;
+  align-items: center;
   font-size: 20px;
 `
 
