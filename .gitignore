@@ -25,3 +25,6 @@ npm-debug.log*
 
 # webpack cache
 .cache/
+
+# Test output
+test-results/
