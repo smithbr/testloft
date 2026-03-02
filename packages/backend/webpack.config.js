@@ -23,4 +23,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
   },
   devtool: 'source-map',
+  node: {
+    __dirname: false,
+  },
 }

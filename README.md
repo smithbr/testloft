@@ -9,7 +9,7 @@ Open-source test case management with Git-based storage. A self-hosted alternati
 - **Full CRUD** — create, read, update, and delete test suites and test cases
 - **Rich metadata** — status, priority, type, automation status, tags, preconditions, expected results
 - **Markdown body** — write test steps in freeform Markdown
-- **Dark theme UI** — OpenRouter-inspired design
+- **Light theme UI** — clean, minimal design
 - **Zero database** — stateless JWT sessions, no PostgreSQL or Redis required
 
 ## Tech Stack
@@ -21,12 +21,15 @@ Open-source test case management with Git-based storage. A self-hosted alternati
 | Auth | GitHub/GitLab OAuth → stateless JWT in HttpOnly cookie |
 | Git | `@octokit/rest` (GitHub), `axios` (GitLab) |
 | Storage | Your own repo — `testloft/suites/<suite>/<test-case>.md` |
+| Package manager | Yarn workspaces |
+| Testing | Vitest (unit/integration), Playwright (e2e) |
 
 ## Quick Start
 
 ### Prerequisites
 
 - Node.js 20+
+- Yarn (`npm install -g yarn`)
 - A GitHub or GitLab OAuth App (see below)
 
 ### 1. Clone & install
@@ -34,7 +37,7 @@ Open-source test case management with Git-based storage. A self-hosted alternati
 ```bash
 git clone https://github.com/your-org/testloft.git
 cd testloft
-npm install
+yarn install
 ```
 
 ### 2. Create OAuth Apps
@@ -50,29 +53,26 @@ npm install
 ### 3. Configure environment
 
 ```bash
-cp packages/backend/.env.example packages/backend/.env
+cp .env.example .env
 ```
 
-Edit `packages/backend/.env`:
+Edit `.env` and fill in your OAuth credentials. Generate the required secrets with:
 
-```env
-JWT_SECRET=<run: openssl rand -hex 32>
-ENCRYPTION_SECRET=<run: openssl rand -hex 32>
-GITHUB_CLIENT_ID=your-github-client-id
-GITHUB_CLIENT_SECRET=your-github-client-secret
+```bash
+openssl rand -hex 32  # run twice — once for JWT_SECRET, once for ENCRYPTION_SECRET
 ```
 
 ### 4. Run in development
 
 ```bash
 # Terminal 1 — build shared types and watch
-npm run dev -w @testloft/shared
+yarn workspace @testloft/shared dev
 
 # Terminal 2 — backend
-npm run build -w @testloft/backend && node packages/backend/dist/index.js
+yarn workspace @testloft/backend build && node packages/backend/dist/index.js
 
 # Terminal 3 — frontend dev server (proxies /auth and /api to :3001)
-npm run dev -w @testloft/frontend
+yarn workspace @testloft/frontend dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -80,10 +80,19 @@ Open [http://localhost:3000](http://localhost:3000).
 ### 5. Run with Docker
 
 ```bash
-cp packages/backend/.env.example .env
+cp .env.example .env
 # Fill in .env values
-
 docker-compose up --build
+```
+
+### 6. Run tests
+
+```bash
+# Unit + integration tests (all packages)
+yarn test
+
+# E2e tests
+yarn test:e2e
 ```
 
 ## File Format
