@@ -1,6 +1,7 @@
 {
   "name": "@testloft/frontend",
   "version": "1.0.0",
+  "license": "MIT",
   "scripts": {
     "build": "webpack --config webpack.config.js",
     "dev": "webpack serve --config webpack.config.js",
