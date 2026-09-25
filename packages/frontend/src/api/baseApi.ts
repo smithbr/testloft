@@ -6,6 +6,6 @@ export const baseApi = createApi({
     baseUrl: '/',
     credentials: 'include',
   }),
-  tagTypes: ['Auth', 'Repos', 'Suites', 'TestCases'],
+  tagTypes: ['Auth', 'Repos', 'Suites', 'TestCases', 'Runs', 'Analytics'],
   endpoints: () => ({}),
 })

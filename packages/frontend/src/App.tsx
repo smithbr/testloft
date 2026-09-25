@@ -16,6 +16,9 @@ import { SuitePage } from './pages/SuitePage'
 import { TestCaseNewPage } from './pages/TestCaseNewPage'
 import { TestCaseDetailPage } from './pages/TestCaseDetailPage'
 import { TestCaseEditPage } from './pages/TestCaseEditPage'
+import { RunsPage } from './pages/RunsPage'
+import { RunDetailPage } from './pages/RunDetailPage'
+import { AnalyticsPage } from './pages/AnalyticsPage'
 import { Spinner, SpinnerWrapper } from './components/ui/Spinner'
 
 function AuthInit({ children }: { children: React.ReactNode }) {
@@ -140,6 +143,42 @@ export function App() {
                   <RepoGuard>
                     <AppShell>
                       <TestCaseEditPage />
+                    </AppShell>
+                  </RepoGuard>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/runs"
+              element={
+                <ProtectedRoute>
+                  <RepoGuard>
+                    <AppShell>
+                      <RunsPage />
+                    </AppShell>
+                  </RepoGuard>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/runs/:id"
+              element={
+                <ProtectedRoute>
+                  <RepoGuard>
+                    <AppShell>
+                      <RunDetailPage />
+                    </AppShell>
+                  </RepoGuard>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/analytics"
+              element={
+                <ProtectedRoute>
+                  <RepoGuard>
+                    <AppShell>
+                      <AnalyticsPage />
                     </AppShell>
                   </RepoGuard>
                 </ProtectedRoute>
