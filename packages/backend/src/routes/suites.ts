@@ -38,6 +38,7 @@ router.post('/', requireAuth, requireRepo, async (req: Request, res: Response) =
   if (!name?.trim()) throw new BadRequestError('Suite name is required')
 
   const slug = toSlug(name)
+  if (!slug || !SLUG_RE.test(slug)) throw new BadRequestError('Suite name produces an invalid slug')
   const placeholderPath = `${SUITES_PATH}/${slug}/.gitkeep`
 
   await req.gitService.createFile({

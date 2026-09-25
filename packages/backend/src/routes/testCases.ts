@@ -35,6 +35,7 @@ router.get('/:id', requireAuth, requireRepo, async (req: Request, res: Response)
 router.post('/', requireAuth, requireRepo, async (req: Request, res: Response) => {
   const { suite, ...input } = req.body as CreateTestCaseInput & { suite: string }
   if (!suite) throw new BadRequestError('suite is required')
+  if (!SLUG_RE.test(suite)) throw new BadRequestError('Invalid suite parameter')
   if (!input.title) throw new BadRequestError('title is required')
 
   const svc = getService(req)

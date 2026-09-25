@@ -2,7 +2,7 @@ import crypto from 'crypto'
 import { Router, Request, Response } from 'express'
 import axios from 'axios'
 import { signJwt, verifyJwt } from '../utils/jwt'
-import { encrypt, decrypt } from '../utils/crypto'
+import { encrypt } from '../utils/crypto'
 import { requireAuth } from '../middleware/auth'
 import { BadRequestError, UnauthorizedError } from '../middleware/errorHandler'
 import { JwtPayload, RepoConfig } from '@testloft/shared'
@@ -152,23 +152,22 @@ router.post('/logout', (_req, res) => {
   res.json({ ok: true })
 })
 
+const REPO_FIELD_RE = /^[^\s/\\]{1,100}$/
+
 router.post('/repo', requireAuth, (req: Request, res: Response) => {
   const { owner, repo, branch } = req.body as RepoConfig
   if (!owner || !repo || !branch) {
     throw new BadRequestError('owner, repo, and branch are required')
   }
-
-  const existing = req.user
-  const rawToken = decrypt(existing.accessToken)
-
-  const payload: JwtPayload = {
-    ...existing,
-    accessToken: existing.accessToken,
-    repoConfig: { owner, repo, branch },
+  if (!REPO_FIELD_RE.test(owner) || !REPO_FIELD_RE.test(repo) || !REPO_FIELD_RE.test(branch)) {
+    throw new BadRequestError('Invalid owner, repo, or branch format')
   }
 
-  // Verify the token can still be decrypted (sanity check)
-  decrypt(payload.accessToken)
+  const payload: JwtPayload = {
+    ...req.user,
+    accessToken: req.user.accessToken,
+    repoConfig: { owner, repo, branch },
+  }
 
   setAuthCookie(res, payload)
   res.json({ ok: true, repoConfig: { owner, repo, branch } })
