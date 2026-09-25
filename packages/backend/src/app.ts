@@ -9,6 +9,8 @@ import authRouter from './routes/auth'
 import reposRouter from './routes/repos'
 import suitesRouter from './routes/suites'
 import testCasesRouter from './routes/testCases'
+import runsRouter from './routes/runs'
+import analyticsRouter from './routes/analytics'
 
 const app = express()
 
@@ -27,10 +29,13 @@ app.get('/health', (_req, res) => {
 })
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 15 })
+const apiLimiter = rateLimit({ windowMs: 60 * 1000, max: 120 })
 app.use('/auth', authLimiter, authRouter)
-app.use('/api/repos', reposRouter)
-app.use('/api/suites', suitesRouter)
-app.use('/api/test-cases', testCasesRouter)
+app.use('/api/repos', apiLimiter, reposRouter)
+app.use('/api/suites', apiLimiter, suitesRouter)
+app.use('/api/test-cases', apiLimiter, testCasesRouter)
+app.use('/api/runs', apiLimiter, runsRouter)
+app.use('/api/analytics', apiLimiter, analyticsRouter)
 
 app.use(errorHandler)
 
