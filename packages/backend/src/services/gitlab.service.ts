@@ -3,6 +3,15 @@ import { RepoConfig } from '@testloft/shared'
 import { GitService, GitFile, GitFileContent, CreateFilePayload, UpdateFilePayload } from './git.service'
 import { NotFoundError } from '../middleware/errorHandler'
 
+interface GitLabProject {
+  id: number
+  name: string
+  path_with_namespace: string
+  visibility: string
+  default_branch: string | null
+  description: string | null
+}
+
 export class GitLabService implements GitService {
   private client: AxiosInstance
   private projectId: string
@@ -73,10 +82,28 @@ export class GitLabService implements GitService {
     })
   }
 
-  async listRepos(): Promise<{ id: number; name: string; path_with_namespace: string; visibility: string; default_branch: string; description: string | null }[]> {
-    const { data } = await this.client.get('/projects', {
-      params: { membership: true, per_page: 100, order_by: 'last_activity_at' },
-    })
-    return data
+  async listRepos(): Promise<GitLabProject[]> {
+    const baseParams = {
+      per_page: 100,
+      order_by: 'last_activity_at',
+      archived: false,
+      simple: true,
+    }
+
+    const [ownedRes, memberRes] = await Promise.all([
+      this.client.get<GitLabProject[]>('/projects', {
+        params: { ...baseParams, owned: true },
+      }),
+      this.client.get<GitLabProject[]>('/projects', {
+        params: { ...baseParams, membership: true },
+      }),
+    ])
+
+    const projectById = new Map<number, GitLabProject>()
+    for (const project of [...ownedRes.data, ...memberRes.data]) {
+      projectById.set(project.id, project)
+    }
+
+    return Array.from(projectById.values())
   }
 }

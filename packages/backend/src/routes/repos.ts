@@ -31,7 +31,7 @@ router.get('/', requireAuth, async (req: Request, res: Response) => {
         name: r.name,
         fullName: r.path_with_namespace,
         private: r.visibility === 'private',
-        defaultBranch: r.default_branch,
+        defaultBranch: r.default_branch || 'main',
         description: r.description,
       })),
     )
