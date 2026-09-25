@@ -6,15 +6,10 @@ import { Card } from '../ui/Card'
 import { Badge } from '../ui/Badge'
 
 const StyledCard = styled(Card)`
-  cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing[3]};
+  gap: ${({ theme }) => theme.spacing[4]};
   position: relative;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.border.default};
-  }
 `
 
 const CardHeader = styled.div`
@@ -25,10 +20,11 @@ const CardHeader = styled.div`
 `
 
 const Title = styled.h3`
-  font-size: ${({ theme }) => theme.typography.fontSize.sm};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+  font-size: ${({ theme }) => theme.typography.fontSize.xl};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
   color: ${({ theme }) => theme.colors.text.primary};
-  line-height: 1.4;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 `
 
 const IdText = styled.span`
@@ -50,30 +46,34 @@ const Tags = styled.div`
 `
 
 const MenuButton = styled.button`
-  background: none;
-  border: none;
+  background: ${({ theme }) => theme.colors.bg.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
   color: ${({ theme }) => theme.colors.text.muted};
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: ${({ theme }) => theme.radii.sm};
-  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: ${({ theme }) => theme.radii.full};
+  font-size: ${({ theme }) => theme.typography.fontSize.xs};
   line-height: 1;
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   flex-shrink: 0;
 
   &:hover {
-    background: ${({ theme }) => theme.colors.bg.hover};
+    background: ${({ theme }) => theme.colors.bg.active};
+    border-color: ${({ theme }) => theme.colors.text.primary};
     color: ${({ theme }) => theme.colors.text.primary};
   }
 `
 
 const Dropdown = styled.div`
   position: absolute;
-  top: 40px;
+  top: 52px;
   right: ${({ theme }) => theme.spacing[4]};
   background: ${({ theme }) => theme.colors.bg.elevated};
   border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.md};
-  box-shadow: ${({ theme }) => theme.shadows.md};
+  box-shadow: ${({ theme }) => theme.shadows.sm};
   z-index: 100;
   min-width: 140px;
   overflow: hidden;
@@ -93,8 +93,16 @@ const DropdownItem = styled.button<{ danger?: boolean }>`
   text-align: left;
 
   &:hover {
-    background: ${({ danger }) => (danger ? '#ef444420' : 'rgba(255,255,255,0.05)')};
+    background: ${({ theme, danger }) =>
+      danger ? 'rgba(239, 68, 68, 0.08)' : theme.colors.bg.surface};
   }
+`
+
+const Summary = styled.p`
+  color: ${({ theme }) => theme.colors.text.muted};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  line-height: 1.7;
+  margin: 0;
 `
 
 interface TestCaseCardProps {
@@ -139,7 +147,7 @@ export function TestCaseCard({ testCase, suiteName, onDelete }: TestCaseCardProp
               setMenuOpen((v) => !v)
             }}
           >
-            ⋯
+            Manage
           </MenuButton>
           {menuOpen && (
             <Dropdown>
@@ -150,7 +158,7 @@ export function TestCaseCard({ testCase, suiteName, onDelete }: TestCaseCardProp
                   navigate(`/suite/${suiteName}/${encodedPath}/edit`)
                 }}
               >
-                ✏️ Edit
+                Edit
               </DropdownItem>
               <DropdownItem
                 danger
@@ -160,12 +168,18 @@ export function TestCaseCard({ testCase, suiteName, onDelete }: TestCaseCardProp
                   onDelete(testCase)
                 }}
               >
-                🗑 Delete
+                Delete
               </DropdownItem>
             </Dropdown>
           )}
         </div>
       </CardHeader>
+
+      <Summary>
+        {testCase.automationStatus === 'automated'
+          ? 'Already connected to automation and ready to review alongside execution data.'
+          : 'Maintained as a manual test case with repo-backed metadata and markdown steps.'}
+      </Summary>
 
       <Badges>
         <Badge variant="status" value={testCase.status}>
@@ -183,7 +197,7 @@ export function TestCaseCard({ testCase, suiteName, onDelete }: TestCaseCardProp
         <Tags>
           {testCase.tags.map((tag) => (
             <Badge key={tag} variant="tag" value={tag}>
-              #{tag}
+              {tag}
             </Badge>
           ))}
         </Tags>

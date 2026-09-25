@@ -2,11 +2,11 @@ import React from 'react'
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { ThemeProvider } from 'styled-components'
-import { darkTheme } from '../../theme/theme'
+import { appTheme } from '../../theme/theme'
 import { Badge } from '../../components/ui/Badge'
 
 function wrap(ui: React.ReactElement) {
-  return render(<ThemeProvider theme={darkTheme}>{ui}</ThemeProvider>)
+  return render(<ThemeProvider theme={appTheme}>{ui}</ThemeProvider>)
 }
 
 describe('Badge', () => {

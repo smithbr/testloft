@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom'
 
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
   gap: ${({ theme }) => theme.spacing[4]};
 `
 
@@ -54,12 +54,12 @@ export function TestCaseList({ testCases, isLoading, suiteName }: TestCaseListPr
 
   if (!testCases?.length) {
     return (
-      <EmptyState
-        icon="🧪"
+        <EmptyState
+        icon="cases"
         title="No test cases yet"
-        description="Add your first test case to this suite."
+        description="Add the first case to this suite and start shaping the repo-backed library."
         action={{
-          label: '+ New Test Case',
+          label: 'New test case',
           onClick: () => navigate(`/suite/${suiteName}/new`),
         }}
       />

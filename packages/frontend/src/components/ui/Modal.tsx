@@ -5,12 +5,13 @@ import { Button } from './Button'
 const Overlay = styled.div`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(15, 23, 42, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(6px);
+  padding: ${({ theme }) => theme.spacing[4]};
 `
 
 const ModalBox = styled.div`
@@ -22,12 +23,18 @@ const ModalBox = styled.div`
   max-width: 560px;
   width: 100%;
   box-shadow: ${({ theme }) => theme.shadows.lg};
+
+  @media (max-width: 640px) {
+    min-width: 0;
+  }
 `
 
 const ModalTitle = styled.h2`
-  font-size: ${({ theme }) => theme.typography.fontSize.lg};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
-  margin-bottom: ${({ theme }) => theme.spacing[4]};
+  font-size: ${({ theme }) => theme.typography.fontSize['2xl']};
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
+  margin-bottom: ${({ theme }) => theme.spacing[5]};
 `
 
 const ModalActions = styled.div`
@@ -78,7 +85,7 @@ export function ConfirmModal({
 
   return (
     <Modal isOpen={isOpen} title={title} onClose={onCancel}>
-      <p style={{ color: 'var(--color-text-secondary, #a0a0a0)' }}>{message}</p>
+      <p style={{ color: '#6b7280' }}>{message}</p>
       <ModalActions>
         <Button variant="secondary" onClick={onCancel}>
           Cancel

@@ -5,19 +5,20 @@ export const Input = styled.input`
   background: ${({ theme }) => theme.colors.bg.elevated};
   border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.md};
-  padding: ${({ theme }) => theme.spacing[2]} ${({ theme }) => theme.spacing[3]};
+  padding: ${({ theme }) => theme.spacing[3]} ${({ theme }) => theme.spacing[4]};
   color: ${({ theme }) => theme.colors.text.primary};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.text.muted};
   }
 
   &:focus {
+    background: ${({ theme }) => theme.colors.bg.elevated};
     border-color: ${({ theme }) => theme.colors.accent.base};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accent.muted};
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.accent.muted};
   }
 
   &:disabled {
@@ -31,7 +32,7 @@ export const Textarea = styled.textarea`
   background: ${({ theme }) => theme.colors.bg.elevated};
   border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.md};
-  padding: ${({ theme }) => theme.spacing[3]};
+  padding: ${({ theme }) => theme.spacing[4]};
   color: ${({ theme }) => theme.colors.text.primary};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
   font-family: ${({ theme }) => theme.typography.fontFamily.mono};
@@ -46,23 +47,27 @@ export const Textarea = styled.textarea`
   }
 
   &:focus {
+    background: ${({ theme }) => theme.colors.bg.elevated};
     border-color: ${({ theme }) => theme.colors.accent.base};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.accent.muted};
+    box-shadow: 0 0 0 4px ${({ theme }) => theme.colors.accent.muted};
   }
 `
 
 export const Label = styled.label`
   display: block;
-  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  font-size: ${({ theme }) => theme.typography.fontSize.xs};
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
   font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
-  color: ${({ theme }) => theme.colors.text.secondary};
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.text.muted};
   margin-bottom: ${({ theme }) => theme.spacing[1]};
 `
 
 export const FormGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.spacing[1]};
+  gap: ${({ theme }) => theme.spacing[2]};
   margin-bottom: ${({ theme }) => theme.spacing[4]};
 `
 

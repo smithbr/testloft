@@ -5,10 +5,11 @@ import remarkGfm from 'remark-gfm'
 import moment from 'moment'
 import { TestCase } from '@testloft/shared'
 import { Badge } from '../ui/Badge'
+import { Card } from '../ui/Card'
 
 const Layout = styled.div`
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: ${({ theme }) => theme.spacing[6]};
 
   @media (max-width: 900px) {
@@ -16,7 +17,9 @@ const Layout = styled.div`
   }
 `
 
-const Main = styled.div``
+const Main = styled(Card)`
+  padding: ${({ theme }) => theme.spacing[6]};
+`
 
 const MarkdownBody = styled.div`
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
@@ -24,13 +27,15 @@ const MarkdownBody = styled.div`
   line-height: 1.8;
 
   h1, h2, h3, h4 {
-    font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
-    margin: ${({ theme }) => theme.spacing[4]} 0 ${({ theme }) => theme.spacing[2]};
+    font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
+    margin: ${({ theme }) => theme.spacing[5]} 0 ${({ theme }) => theme.spacing[2]};
     color: ${({ theme }) => theme.colors.text.primary};
+    line-height: 1.15;
+    letter-spacing: -0.03em;
   }
 
-  h2 { font-size: ${({ theme }) => theme.typography.fontSize.lg}; }
-  h3 { font-size: ${({ theme }) => theme.typography.fontSize.base}; }
+  h2 { font-size: ${({ theme }) => theme.typography.fontSize.xl}; }
+  h3 { font-size: ${({ theme }) => theme.typography.fontSize.lg}; }
 
   p { margin-bottom: ${({ theme }) => theme.spacing[3]}; }
 
@@ -44,15 +49,15 @@ const MarkdownBody = styled.div`
   code {
     font-family: ${({ theme }) => theme.typography.fontFamily.mono};
     font-size: ${({ theme }) => theme.typography.fontSize.xs};
-    background: ${({ theme }) => theme.colors.bg.elevated};
+    background: ${({ theme }) => theme.colors.bg.surface};
     padding: 1px 4px;
     border-radius: ${({ theme }) => theme.radii.sm};
     color: ${({ theme }) => theme.colors.accent.base};
   }
 
   pre {
-    background: ${({ theme }) => theme.colors.bg.elevated};
-    border: 1px solid ${({ theme }) => theme.colors.border.subtle};
+    background: ${({ theme }) => theme.colors.bg.surface};
+    border: 1px solid ${({ theme }) => theme.colors.border.default};
     border-radius: ${({ theme }) => theme.radii.md};
     padding: ${({ theme }) => theme.spacing[4]};
     overflow-x: auto;
@@ -68,7 +73,7 @@ const MarkdownBody = styled.div`
   blockquote {
     border-left: 3px solid ${({ theme }) => theme.colors.accent.base};
     padding-left: ${({ theme }) => theme.spacing[4]};
-    color: ${({ theme }) => theme.colors.text.secondary};
+    color: ${({ theme }) => theme.colors.text.muted};
     margin: ${({ theme }) => theme.spacing[3]} 0;
   }
 
@@ -96,12 +101,7 @@ const Sidebar = styled.div`
   gap: ${({ theme }) => theme.spacing[4]};
 `
 
-const InfoPanel = styled.div`
-  background: ${({ theme }) => theme.colors.bg.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border.subtle};
-  border-radius: ${({ theme }) => theme.radii.lg};
-  padding: ${({ theme }) => theme.spacing[4]};
-`
+const InfoPanel = styled(Card)``
 
 const InfoRow = styled.div`
   display: flex;
@@ -117,9 +117,10 @@ const InfoRow = styled.div`
 
 const InfoLabel = styled.span`
   font-size: ${({ theme }) => theme.typography.fontSize.xs};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   color: ${({ theme }) => theme.colors.text.muted};
 `
 
@@ -194,7 +195,7 @@ export function TestCaseDetail({ testCase }: TestCaseDetailProps) {
               <Tags>
                 {testCase.tags.map((tag) => (
                   <Badge key={tag} variant="tag" value={tag}>
-                    #{tag}
+                    {tag}
                   </Badge>
                 ))}
               </Tags>

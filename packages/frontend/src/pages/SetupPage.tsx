@@ -14,7 +14,9 @@ import { Spinner, SpinnerWrapper } from '../components/ui/Spinner'
 
 const Page = styled.div`
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors.bg.base};
+  background:
+    radial-gradient(circle at top left, rgba(0, 84, 161, 0.08), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,7 +24,7 @@ const Page = styled.div`
 `
 
 const Container = styled.div`
-  max-width: 560px;
+  max-width: 620px;
   width: 100%;
 `
 
@@ -30,21 +32,33 @@ const Header = styled.div`
   margin-bottom: ${({ theme }) => theme.spacing[8]};
 `
 
+const Eyebrow = styled.div`
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  font-size: ${({ theme }) => theme.typography.fontSize.xs};
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.text.muted};
+  margin-bottom: ${({ theme }) => theme.spacing[3]};
+`
+
 const Title = styled.h1`
-  font-size: ${({ theme }) => theme.typography.fontSize['2xl']};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
+  font-size: clamp(36px, 7vw, ${({ theme }) => theme.typography.fontSize['4xl']});
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
+  line-height: 1.02;
+  letter-spacing: -0.05em;
   color: ${({ theme }) => theme.colors.text.primary};
-  margin-bottom: ${({ theme }) => theme.spacing[2]};
+  margin-bottom: ${({ theme }) => theme.spacing[3]};
 `
 
 const Subtitle = styled.p`
-  color: ${({ theme }) => theme.colors.text.secondary};
-  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  color: ${({ theme }) => theme.colors.text.muted};
+  font-size: ${({ theme }) => theme.typography.fontSize.lg};
+  line-height: 1.7;
 `
 
 const Card = styled.div`
-  background: ${({ theme }) => theme.colors.bg.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border.subtle};
+  background: ${({ theme }) => theme.colors.bg.elevated};
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.lg};
   padding: ${({ theme }) => theme.spacing[6]};
 `
@@ -56,10 +70,16 @@ const Actions = styled.div`
   margin-top: ${({ theme }) => theme.spacing[6]};
 `
 
+const RepoNote = styled.p`
+  margin-top: ${({ theme }) => theme.spacing[4]};
+  color: ${({ theme }) => theme.colors.text.muted};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+`
+
 export function SetupPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
-  const { data: repos, isLoading: reposLoading } = useListReposQuery()
+  const { data: repos, isLoading: reposLoading, isError: reposError } = useListReposQuery()
   const [saveRepo, { isLoading: saving }] = useSaveRepoMutation()
   const { refetch } = useGetMeQuery()
 
@@ -82,16 +102,18 @@ export function SetupPage() {
     }
   }
 
-  const selectedRepo = repos?.find((r) => r.fullName === selectedFullName)
+  const selectedRepo = repos?.find((repo) => repo.fullName === selectedFullName)
 
   return (
     <Page>
       <Container>
         <Header>
-          <Title>Connect your repository</Title>
+          <Eyebrow>Repository setup</Eyebrow>
+          <Title>Connect the repository behind your quality system.</Title>
           <Subtitle>
-            Select the GitHub or GitLab repository where your test cases will be stored.
-            Testloft will create a <code>testloft/suites/</code> directory.
+            Choose the repo and branch where Testloft will read and write test definitions. The app
+            stores suites under <code>testloft/suites/</code> and keeps the workflow versioned from
+            day one.
           </Subtitle>
         </Header>
 
@@ -100,6 +122,11 @@ export function SetupPage() {
             <SpinnerWrapper>
               <Spinner size={24} />
             </SpinnerWrapper>
+          ) : reposError ? (
+            <p style={{ color: '#dc2626', fontSize: '0.875rem' }}>
+              Failed to load repositories. Your session may have expired. Try signing in again and
+              check the backend logs for more detail.
+            </p>
           ) : (
             <form onSubmit={handleSubmit}>
               <FormGroup>
@@ -108,14 +135,14 @@ export function SetupPage() {
                   value={selectedFullName}
                   onChange={(e) => {
                     setSelectedFullName(e.target.value)
-                    const repo = repos?.find((r) => r.fullName === e.target.value)
+                    const repo = repos?.find((item) => item.fullName === e.target.value)
                     if (repo) setBranch(repo.defaultBranch)
                   }}
                 >
                   <option value="">Select a repository…</option>
-                  {repos?.map((r) => (
-                    <option key={r.id} value={r.fullName}>
-                      {r.fullName} {r.private ? '🔒' : ''}
+                  {repos?.map((repo) => (
+                    <option key={repo.id} value={repo.fullName}>
+                      {repo.fullName} {repo.private ? 'private' : 'public'}
                     </option>
                   ))}
                 </Select>
@@ -131,13 +158,16 @@ export function SetupPage() {
                 />
               </FormGroup>
 
+              {selectedRepo && (
+                <RepoNote>
+                  Default branch detected as <strong>{selectedRepo.defaultBranch}</strong>. You can
+                  point Testloft somewhere else if your workflow requires it.
+                </RepoNote>
+              )}
+
               <Actions>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  disabled={!selectedFullName || saving}
-                >
-                  {saving ? 'Connecting…' : 'Connect Repository'}
+                <Button type="submit" variant="primary" disabled={!selectedFullName || saving}>
+                  {saving ? 'Connecting…' : 'Connect repository'}
                 </Button>
               </Actions>
             </form>

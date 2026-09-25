@@ -5,20 +5,22 @@ interface CardProps {
   active?: boolean
 }
 
-export const Card = styled.div<CardProps>`
-  background: ${({ theme }) => theme.colors.bg.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border.subtle};
+export const Card = styled.div.withConfig({
+  shouldForwardProp: (prop) => !['hoverable', 'active'].includes(prop),
+})<CardProps>`
+  background: ${({ theme }) => theme.colors.bg.elevated};
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.lg};
   padding: ${({ theme }) => theme.spacing[5]};
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 
   ${({ hoverable, theme }) =>
     hoverable &&
     css`
-      cursor: pointer;
       &:hover {
-        border-color: ${theme.colors.border.default};
-        box-shadow: ${theme.shadows.md};
+        background: ${theme.colors.bg.hover};
+        border-color: ${theme.colors.text.primary};
+        box-shadow: ${theme.shadows.sm};
       }
     `}
 

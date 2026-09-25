@@ -7,34 +7,20 @@ import { TestCaseDetail } from '../components/testCase/TestCaseDetail'
 import { Button } from '../components/ui/Button'
 import { ConfirmModal } from '../components/ui/Modal'
 import { Spinner, SpinnerWrapper } from '../components/ui/Spinner'
-
-const PageHeader = styled.div`
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: ${({ theme }) => theme.spacing[6]};
-  gap: ${({ theme }) => theme.spacing[4]};
-`
-
-const TitleArea = styled.div``
-
-const Title = styled.h1`
-  font-size: ${({ theme }) => theme.typography.fontSize['2xl']};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
-  line-height: 1.3;
-`
+import {
+  Eyebrow,
+  HeaderActions,
+  HeaderCopy,
+  PageHeader,
+  PageStack,
+  PageSubtitle,
+  PageTitle,
+} from '../components/layout/PagePrimitives'
 
 const IdText = styled.div`
   font-size: ${({ theme }) => theme.typography.fontSize.xs};
   color: ${({ theme }) => theme.colors.text.muted};
   font-family: monospace;
-  margin-top: ${({ theme }) => theme.spacing[1]};
-`
-
-const Actions = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing[2]};
-  flex-shrink: 0;
 `
 
 export function TestCaseDetailPage() {
@@ -73,30 +59,36 @@ export function TestCaseDetailPage() {
 
   return (
     <>
-      <PageHeader>
-        <TitleArea>
-          <IdText>{tc.id}</IdText>
-          <Title>{tc.title}</Title>
-        </TitleArea>
-        <Actions>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => navigate(`/suite/${suiteName}/${id}/edit`)}
-          >
-            Edit
-          </Button>
-          <Button
-            variant="danger"
-            size="sm"
-            onClick={() => setConfirmOpen(true)}
-          >
-            Delete
-          </Button>
-        </Actions>
-      </PageHeader>
+      <PageStack>
+        <PageHeader>
+          <HeaderCopy>
+            <Eyebrow>Case detail</Eyebrow>
+            <PageTitle>{tc.title}</PageTitle>
+            <PageSubtitle>
+              Review the markdown body, metadata, and expected outcome for this repo-backed case.
+            </PageSubtitle>
+            <IdText>{tc.id}</IdText>
+          </HeaderCopy>
+          <HeaderActions>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate(`/suite/${suiteName}/${id}/edit`)}
+            >
+              Edit
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => setConfirmOpen(true)}
+            >
+              Delete
+            </Button>
+          </HeaderActions>
+        </PageHeader>
 
-      <TestCaseDetail testCase={tc} />
+        <TestCaseDetail testCase={tc} />
+      </PageStack>
 
       <ConfirmModal
         isOpen={confirmOpen}

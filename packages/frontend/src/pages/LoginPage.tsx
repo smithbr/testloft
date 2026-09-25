@@ -3,62 +3,70 @@ import styled from 'styled-components'
 
 const Page = styled.div`
   min-height: 100vh;
-  background: ${({ theme }) => theme.colors.bg.base};
+  background:
+    radial-gradient(circle at top left, rgba(0, 84, 161, 0.08), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
   display: flex;
   align-items: center;
   justify-content: center;
 `
 
 const Container = styled.div`
-  max-width: 420px;
+  max-width: 520px;
   width: 100%;
   padding: ${({ theme }) => theme.spacing[6]};
 `
 
 const LogoArea = styled.div`
-  text-align: center;
+  text-align: left;
   margin-bottom: ${({ theme }) => theme.spacing[8]};
 `
 
-const LogoMark = styled.div`
+const Wordmark = styled.div`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: ${({ theme }) => theme.colors.accent.base};
-  color: #fff;
-  border-radius: ${({ theme }) => theme.radii.lg};
-  padding: ${({ theme }) => theme.spacing[3]} ${({ theme }) => theme.spacing[5]};
-  font-size: ${({ theme }) => theme.typography.fontSize['2xl']};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
-  margin-bottom: ${({ theme }) => theme.spacing[4]};
-  box-shadow: ${({ theme }) => theme.shadows.glow};
+  gap: ${({ theme }) => theme.spacing[2]};
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  font-size: ${({ theme }) => theme.typography.fontSize.sm};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+  margin-bottom: ${({ theme }) => theme.spacing[5]};
+  color: ${({ theme }) => theme.colors.text.primary};
+`
+
+const Dot = styled.span`
+  width: 10px;
+  height: 10px;
+  border-radius: ${({ theme }) => theme.radii.full};
+  background: ${({ theme }) => theme.colors.text.primary};
 `
 
 const Title = styled.h1`
-  font-size: ${({ theme }) => theme.typography.fontSize['3xl']};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.bold};
+  font-size: clamp(40px, 7vw, ${({ theme }) => theme.typography.fontSize['4xl']});
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
+  line-height: 1.02;
+  letter-spacing: -0.05em;
   color: ${({ theme }) => theme.colors.text.primary};
-  margin-bottom: ${({ theme }) => theme.spacing[2]};
+  margin-bottom: ${({ theme }) => theme.spacing[3]};
 `
 
 const Subtitle = styled.p`
-  font-size: ${({ theme }) => theme.typography.fontSize.base};
-  color: ${({ theme }) => theme.colors.text.secondary};
+  font-size: ${({ theme }) => theme.typography.fontSize.lg};
+  color: ${({ theme }) => theme.colors.text.muted};
+  line-height: 1.7;
 `
 
 const Card = styled.div`
   background: ${({ theme }) => theme.colors.bg.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border.subtle};
+  border: 1px solid ${({ theme }) => theme.colors.border.default};
   border-radius: ${({ theme }) => theme.radii.lg};
   padding: ${({ theme }) => theme.spacing[6]};
 `
 
 const CardTitle = styled.h2`
-  font-size: ${({ theme }) => theme.typography.fontSize.base};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+  font-size: ${({ theme }) => theme.typography.fontSize.xl};
+  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
   color: ${({ theme }) => theme.colors.text.primary};
   margin-bottom: ${({ theme }) => theme.spacing[5]};
-  text-align: center;
 `
 
 const OAuthButton = styled.a`
@@ -76,12 +84,12 @@ const OAuthButton = styled.a`
   font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
   margin-bottom: ${({ theme }) => theme.spacing[3]};
 
   &:hover {
-    background: ${({ theme }) => theme.colors.bg.hover};
-    border-color: ${({ theme }) => theme.colors.border.strong};
+    background: ${({ theme }) => theme.colors.bg.surface};
+    border-color: ${({ theme }) => theme.colors.text.primary};
   }
 
   &:last-child {
@@ -97,27 +105,14 @@ const OAuthIcon = styled.span`
   font-size: 20px;
 `
 
-const Divider = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing[3]};
-  margin: ${({ theme }) => theme.spacing[4]} 0;
-  color: ${({ theme }) => theme.colors.text.muted};
-  font-size: ${({ theme }) => theme.typography.fontSize.xs};
-
-  &::before, &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: ${({ theme }) => theme.colors.border.subtle};
-  }
-`
-
 const Footer = styled.p`
-  text-align: center;
+  text-align: left;
   margin-top: ${({ theme }) => theme.spacing[5]};
   font-size: ${({ theme }) => theme.typography.fontSize.xs};
   color: ${({ theme }) => theme.colors.text.muted};
+  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 `
 
 export function LoginPage() {
@@ -125,9 +120,15 @@ export function LoginPage() {
     <Page>
       <Container>
         <LogoArea>
-          <LogoMark>TL</LogoMark>
-          <Title>Testloft</Title>
-          <Subtitle>Git-based test case management</Subtitle>
+          <Wordmark>
+            <Dot />
+            testloft
+          </Wordmark>
+          <Title>Test case management that lives in your repo.</Title>
+          <Subtitle>
+            Sign in with the provider that already owns the source of truth, then manage suites,
+            cases, runs, and analytics in the same visual language as the marketing site.
+          </Subtitle>
         </LogoArea>
 
         <Card>
@@ -152,9 +153,7 @@ export function LoginPage() {
           </OAuthButton>
         </Card>
 
-        <Footer>
-          Open-source · No database · Your tests live in your repo
-        </Footer>
+        <Footer>Open-source · No database · Repo-native by default</Footer>
       </Container>
     </Page>
   )
